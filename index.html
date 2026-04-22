@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="font-family: Arial; text-align:center; background-color: pink;">
+
+<h2>Calculator</h2>
+
+<input class="h" placeholder="Рост (см)" style="padding:10px"><br>
+<input class="w" placeholder="Вес (кг)" style="padding:10px"><br>
+
+<button style="padding:10px 20px; margin-top:10px; cursor:pointer; border-radius: 10px ; background-color: blueviolet;">OK</button>
+
+<div class="res" style="font-size:18px;"></div>
+
+<script>
+const btn = document.querySelector("button");
+const res = document.querySelector(".res");
+
+btn.onclick = function () {
+
+  const h = document.querySelector(".h").value / 100;
+  const w = document.querySelector(".w").value;
+
+  if (!h || !w) {
+    res.innerHTML = "Введите данные";
+    return;
+  }
+
+  const bmi = (w / (h * h)).toFixed(1);
+
+  let text = "";
+  let color = "";
+
+  if (bmi < 18.5) {
+    text = "Мало веса ";
+    color = "blue";
+  } else if (bmi < 25) {
+    text = "Норма ";
+    color = "green";
+  } else {
+    text = "Лишний вес ";
+    color = "red";
+  }
+
+  res.innerHTML = `
+    <div style="color:${color}">
+      <b>BMI: ${bmi}</b><br>
+      ${text}
+    </div>
+  `;
+};
+</script>
+
+</body>
+</html>
